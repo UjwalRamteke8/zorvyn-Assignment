@@ -1,2 +1,35 @@
+@'
+# Dependencies
 node_modules/
+**/node_modules/
+
+# Environment files
 .env
+.env.*
+!.env.example
+
+# Firebase credentials
+firebase-service-account.json
+firebase-service-account*.json
+
+# TLS private keys and certificates
+backend/certs/
+*.key
+*.pem
+
+# Build output
+**/dist/
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding utf8 .gitignore
+# Build output
+**/dist/
+
