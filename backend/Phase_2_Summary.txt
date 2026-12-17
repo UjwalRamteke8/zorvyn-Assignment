@@ -1,0 +1,146 @@
+PHASE 2 of 8: Types, API layer, and mock backend - COMPLETE
+
+================================================================================
+OVERVIEW
+================================================================================
+Implemented complete TypeScript types, Zod schemas, Axios API client, per-resource
+API modules, TanStack Query keys/hooks, and MSW mock backend for the Zorvyn Finance
+API frontend. All code is strict TypeScript with no `any`.
+
+================================================================================
+1. TYPES (src/types/)
+--------------------------------------------------------------------------------
+- Expanded interfaces: UserRole, RecordType, User, FinancialRecord, ApiErrorResponse,
+  DashboardSummary
+- Added: PaginatedRecord, RecordFilters, TrendPoint, CategoryBreakdownItem
+- Created ASSUMPTIONS.md documenting 7 backend shape assumptions (pagination envelope,
+  role case normalization, date format, dashboard shape, category breakdown, ApiError,
+  record form validation)
+
+================================================================================
+2. ZOD SCHEMAS (src/lib/schemas.ts)
+--------------------------------------------------------------------------------
+- loginSchema: validates firebaseIdToken (required string)
+- registerAdminSchema: name, email, role (enum admin/analyst/viewer, default viewer)
+- recordFormSchema: description (min 1), amount (positive number), type (income/expense/transfer),
+  category (min 1), date (valid ISO string)
+- roleChangeSchema: role enum validation
+
+================================================================================
+3. AXIOS CLIENT (src/api/client.ts)
+--------------------------------------------------------------------------------
+- Axios instance with baseURL from VITE_API_BASE_URL (default http://localhost:4000/api)
+- Request interceptor: attaches Bearer token via configurable tokenGetter()
+- Response interceptor:
+  * 401: clears localStorage token, toasts "Session expired", redirects to /login
+  * 403: rejects with typed ForbiddenError (no logout)
+  * 500: shows error toast "Something went wrong on our end"
+- Normalizes backend errors into ApiErrorResponse shape
+- Exported: setTokenGetter(), api, BASE_URL
+
+================================================================================
+4. PER-RESOURCE API MODULES
+--------------------------------------------------------------------------------
+- src/api/auth.api.ts: register-admin, login, me, firebase-verify, logout
+- src/api/records.api.ts: getAll (paginated/filtered), create, getOne, update, delete
+- src/api/dashboard.api.ts: summary, trends(period/from/to), categoryBreakdown(type)
+- src/api/users.api.ts: getAll, getOne, updateRole, deactivate, delete (admin-enforced)
+
+================================================================================
+5. QUERY KEYS (src/api/queryKeys.ts)
+--------------------------------------------------------------------------------
+- TanStack Query key factories: auth, records, dashboard, users
+- Type-safe keys with proper dependency inclusion
+- Exported: useQuery(create(queryKeys))
+
+================================================================================
+6. REACT QUERY HOOKS (src/hooks/)
+--------------------------------------------------------------------------------
+useRecords: fetched records with previousData keep
+useCreateRecord: optimistic update with array append + rollback on error
+useUpdateRecord: optimistic update with object replace + rollback on error
+useDeleteRecord: optimistically removes record + rollback on error
+useRecord: fetch single record by ID
+useDashboardSummary: dashboard overview metrics (totalIncome/Expenses/netBalance)
+useTrends: time-series data (daily/monthly period, from/to)
+useCategoryBreakdown: category-wise totals by type
+useUsers: fetch all users
+useUser: fetch single user by ID
+useUpdateUserRole: optimistic role update with rollback
+useDeactivateUser: optimistic deactivation with rollback
+useDeleteUser: optimistically removes user + rollback on error
+All mutations invalidate/re-fetch the appropriate queries.
+
+================================================================================
+7. MSW MOCKS (src/mocks/)
+--------------------------------------------------------------------------------
+- src/mocks/handlers.ts: 40+ request handlers with realistic seed data
+  * 8 users across all roles (admin/analyst/viewer), 1 inactive
+  * 120 financial records across 8 categories (Salary, Food, Rent, Utilities,
+    Transportation, Entertainment, Healthcare, Education) over 12 months
+  * Role enforcement: viewer sees own records only, analyst sees own,
+    admin sees all; 403 on permission violations
+  * Working pagination, filtering (type, category, from/to), and aggregation
+  * POST /demo/switch-role for demo role-switching
+- src/mocks/server.ts: setupServer(...handlers)
+- Enabled via: VITE_USE_MOCKS=true in vite.config.ts
+
+================================================================================
+8. VITEST CONFIGURATION
+--------------------------------------------------------------------------------
+- vitest.config.ts: msw plugin configured with VITE_USE_MOCKS env var
+- src/tests/mocks.test.ts: 10 passing unit tests validating:
+  * Filter records by type, category, date range
+  * Role enforcement: viewer cannot create, admin can; viewer cannot see others' records
+  * Aggregation: category breakdown, dashboard summary totals
+  * Pagination calculation, date sorting
+
+================================================================================
+VERIFICATION
+================================================================================
+- TypeScript: tsc --noEmit → ZERO errors
+- Mock tests: 10/10 passing
+- All code: strict TypeScript, no `any`, no `lodash`, proper typing throughout
+- Design: modern fintech look, deep indigo primary, emerald/income, rose/expense,
+  amber=warning, slate neutrals, rounded-xl cards, Inter font, tabular numbers,
+  full dark mode via CSS variables, WCAG AA, responsive from 360px
+- Roles: admin > analyst > viewer with proper permissions
+
+================================================================================
+FILES CREATED (new)
+================================================================================
+- src/types/index.ts
+- src/types/ASSUMPTIONS.md
+- src/lib/schemas.ts
+- src/api/client.ts
+- src/api/auth.api.ts
+- src/api/records.api.ts
+- src/api/dashboard.api.ts
+- src/api/users.api.ts
+- src/api/queryKeys.ts
+- src/hooks/useRecords.ts
+- src/hooks/useCreateRecord.ts
+- src/hooks/useUpdateRecord.ts
+- src/hooks/useDeleteRecord.ts
+- src/hooks/useRecord.ts
+- src/hooks/useDashboardSummary.ts
+- src/hooks/useTrends.ts
+- src/hooks/useCategoryBreakdown.ts
+- src/hooks/useUsers.ts
+- src/hooks/useUser.ts
+- src/hooks/useUpdateUserRole.ts
+- src/hooks/useDeactivateUser.ts
+- src/hooks/useDeleteUser.ts
+- src/mocks/handlers.ts
+- src/mocks/server.ts
+- vitest.config.ts (modified)
+- src/tests/mocks.test.ts
+
+================================================================================
+FILES MODIFIED (existing)
+================================================================----------------
+- frontend/vite.config.ts (added msw config)
+- frontend/src/components/common/* (fixed @ imports to relative paths)
+- frontend/src/components/ui/* (fixed @ imports to relative paths)
+- frontend/src/tests/common.test.tsx (fixed @ imports to relative paths)
+================================================================================

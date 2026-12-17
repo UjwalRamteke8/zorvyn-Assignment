@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 244 58% 44%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 95%;
+    --muted-foreground: 215 18% 40%;
+
+    --accent: 226 100% 96%;
+    --accent-foreground: 244 58% 40%;
+
+    --destructive: 347 77% 44%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 89%;
+    --input: 214 32% 84%;
+    --ring: 244 58% 44%;
+
+    --radius: 0.75rem;
+
+    /* Semantic fintech tokens */
+    --income: 161 94% 25%;
+    --income-foreground: 0 0% 100%;
+    --income-muted: 152 81% 94%;
+
+    --expense: 347 77% 44%;
+    --expense-foreground: 0 0% 100%;
+    --expense-muted: 356 100% 95%;
+
+    --warning: 32 95% 36%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 48 96% 92%;
+
+    --transfer: 221 83% 48%;
+    --transfer-foreground: 0 0% 100%;
+    --transfer-muted: 214 95% 94%;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 68%;
+
+    --accent: 224 45% 20%;
+    --accent-foreground: 226 100% 88%;
+
+    --destructive: 347 77% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 21%;
+    --input: 217 33% 23%;
+    --ring: 239 84% 67%;
+
+    /* Semantic fintech tokens */
+    --income: 160 84% 48%;
+    --income-foreground: 222 47% 11%;
+    --income-muted: 161 55% 15%;
+
+    --expense: 350 89% 65%;
+    --expense-foreground: 222 47% 11%;
+    --expense-muted: 347 50% 17%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 47% 11%;
+    --warning-muted: 32 55% 16%;
+
+    --transfer: 213 94% 68%;
+    --transfer-foreground: 222 47% 11%;
+    --transfer-muted: 217 50% 18%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+  }
+}

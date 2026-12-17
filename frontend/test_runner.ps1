@@ -1,0 +1,1 @@
+& "C:\Program Files\nodejs\node.exe" "C:\Users\PRAJWAL\OneDrive\Desktop\SKILLS\PROJECTS\Finance Data Processing and Access Control\frontend\node_modules\.bin\tsc" --noEmit
